@@ -456,3 +456,15 @@ a.fr:hover{background:rgba(236,242,244,.025)}
 .lead .cn b{font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .hero{padding-bottom:132px}
 @media (max-width:1000px){.hero{padding-bottom:80px}}
+
+/* mid-width desktops (about 1000–1180 px): keep the hero copy from wrapping */
+@media (min-width:561px){.lscan,.stats small{white-space:nowrap}}
+@media (max-width:1180px) and (min-width:1001px){
+ .hgrid{grid-template-columns:minmax(0,1fr) 480px;column-gap:40px}
+ .lscan .vs,.lscan .m{display:none}
+ .stats{grid-template-columns:auto auto auto;justify-content:start}
+ .stats div+div{padding-left:26px}
+ .stats b{font-size:26px}
+}
+@media (max-width:1180px) and (min-width:1001px){.stats div{padding-right:16px}.stats div+div{padding-left:22px}}
+h1.hh .kw{font-family:var(--sans)}

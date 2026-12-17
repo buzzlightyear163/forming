@@ -14,8 +14,10 @@ const OK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.3 2.3 
 const DOTS='<svg class="fi" viewBox="0 0 12 12" aria-hidden="true"><circle cx="3.6" cy="4.2" r="1.6"/><circle cx="8.3" cy="3.6" r="1.6"/><circle cx="6.1" cy="8.3" r="1.6"/></svg>';
 const CLOCK='<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.3"/><path d="M6 3.9V6l1.4 1"/></svg>';
 const isEmoji=k=>/\p{Extended_Pictographic}/u.test(k);
-const keyText=g=>g.kind==="emoji"?g.label:g.kind==="name"?g.label:`“${g.label}”`;
-const glyph=g=>g.kind==="emoji"?g.label:g.label.slice(0,2).toUpperCase();
+// ®, © and ™ read better as plain text than as grey emoji, so drop the emoji selector after them
+const clean=t=>String(t??"").replace(/([\u00A9\u00AE\u2122])\uFE0F/g,"$1");
+const keyText=g=>g.kind==="emoji"?clean(g.label):g.kind==="name"?g.label:`“${g.label}”`;
+const glyph=g=>g.kind==="emoji"?clean(g.label):g.label.slice(0,2).toUpperCase();
 const KIND={emoji:"Emoji",word:"Word",ticker:"Ticker",name:"Name"};
 const coinUrl=c=>SAMPLE?"#":"https://pump.fun/coin/"+c.mint;
 const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))%360;return h};
@@ -49,7 +51,7 @@ async function load(){
 function render(){if(!G.length)return;const L=G[0],F=G.filter(g=>g.status==="Forming");
  roll($('[data-f="hour"]'),snap.hour,-1);
  roll($('[data-f="forming"]'),F.length);
- $('[data-f="fast"]').innerHTML=`${esc(L.kind==="emoji"?L.label:L.label)}<span class="x">×${L.n60}</span>`;
+ $('[data-f="fast"]').innerHTML=`${esc(clean(L.label))}<span class="x">×${L.n60}</span>`;
  $('[data-f="fasts"]').innerHTML=`fastest group,<br>${L.n60} in ${L.mins} min`;
  headline(false);renderLead(L);renderLanes(G.slice(0,4));renderFeed(L);renderBoard();renderOrig()}
 
@@ -62,7 +64,7 @@ addEventListener("resize",fit);
 
 function renderLead(g){const el=$("[data-lead]");
  const av=$('[data-l="av"]');av.classList.remove("gl","em");avatar(av,g.first);
- $('[data-l="key"]').textContent=g.kind==="word"?g.label:g.label;$('[data-l="tag"]').textContent=g.status;$('[data-l="tag"]').className="tagok "+g.status.toLowerCase();
+ $('[data-l="key"]').textContent=clean(g.label);$('[data-l="tag"]').textContent=g.status;$('[data-l="tag"]').className="tagok "+g.status.toLowerCase();
  $('[data-l="meta"]').textContent=`${KIND[g.kind]} match · original $${g.first.sym} · ${usdK(g.first.mc)} MC`;
  $('[data-l="checks"]').innerHTML=`<span class="ck ok">${DOTS}${g.n60} launches</span><span class="ck ok">${CLOCK}First: ${g.mins} min ago</span><span class="ck ${g.bonded?"ok":"no"}">${g.bonded?OK:NO}${g.bonded} bonded</span>`;
  roll($('[data-l="score"]'),g.growth);$('[data-l="arc"]').style.strokeDasharray=`${g.growth} 100`;
@@ -73,7 +75,7 @@ const WIN=30*M;
 function renderLanes(top){const box=$("[data-lanes]");
  if(top.map(g=>g.key).join()!==lanes.map(l=>l.g.key).join()){box.innerHTML="";lanes=top.map((g,i)=>{const el=document.createElement("div");el.className="lane"+(i===0?" on":"");
   el.innerHTML=`<div class="ll"><span class="t"></span><span class="s"></span></div><div class="lc"><canvas></canvas></div>`;box.appendChild(el);const l={g,el,cv:$("canvas",el)};ro.observe(l.cv);return l})}
- top.forEach((g,i)=>{const l=lanes[i];l.g=g;$(".t",l.el).textContent=g.label;$(".s",l.el).textContent=g.n30})}
+ top.forEach((g,i)=>{const l=lanes[i];l.g=g;$(".t",l.el).textContent=clean(g.label);$(".s",l.el).textContent=g.n30})}
 const ro=new ResizeObserver(es=>es.forEach(e=>{const l=lanes.find(x=>x.cv===e.target);if(!l)return;const d=Math.min(2,devicePixelRatio||1);l.W=e.contentRect.width;l.H=e.contentRect.height;l.cv.width=Math.round(l.W*d);l.cv.height=Math.round(l.H*d);l.ctx=l.cv.getContext("2d");l.ctx.setTransform(d,0,0,d,0,0)}));
 const jit=s=>{let h=7;for(const ch of s)h=(h*33+ch.charCodeAt(0))%1000;return h/1000*2-1};
 function frame(){const now=Date.now();
@@ -93,18 +95,18 @@ function renderFeed(g){const box=$("[data-feed]"),orig=g.first,rest=g.all.filter
  for(const c of rows){const d=document.createElement("a");d.className="fr"+(c===orig?" orig":"");d.href=coinUrl(c);if(!SAMPLE){d.target="_blank";d.rel="noopener"}
   if(seen.has(c.mint)||c===orig)d.style.animation="none";
   d.innerHTML=`<span class="side ${c===orig?"buy":""}">${c===orig?"Original":"#"+order.get(c)}</span><span class="fw"><span class="av sm"></span><span class="c"></span><span class="w"></span>${c.bonded?'<span class="bd">Bonded</span>':""}</span><span class="fu"></span><span class="ft"></span>`;
-  avatar($(".av",d),c);$(".c",d).textContent=c.name;$(".w",d).textContent="$"+c.sym;$(".fu",d).textContent=usdK(c.mc);$(".ft",d).textContent=ageS(Date.now()-c.t);box.appendChild(d)}
+  avatar($(".av",d),c);$(".c",d).textContent=clean(c.name);$(".w",d).textContent="$"+clean(c.sym);$(".fu",d).textContent=usdK(c.mc);$(".ft",d).textContent=ageS(Date.now()-c.t);box.appendChild(d)}
  g.all.forEach(c=>seen.add(c.mint));
  const more=g.all.length-rows.length;const f=document.createElement("div");f.className="fmore";f.innerHTML=`<span>${more>0?`+${more} more in this group`:"Every coin in this group"}</span><span>MC · age</span>`;box.appendChild(f)}
 
 function renderBoard(){const box=$("[data-lb]");box.innerHTML="";
  G.slice(0,7).forEach((g,i)=>{const d=document.createElement("div");d.className="lbr"+(g.status==="Cooling"?" no":"");
-  d.innerHTML=`<span class="n">${pad(i+1)}</span><span class="coin"><span class="t">${esc(g.label)}</span><small class="kd">${KIND[g.kind].toLowerCase()}</small></span><span class="cts">${g.n10} · ${g.n30} · ${g.n60}</span><span class="gr"><span class="track"><i style="width:${Math.max(3,g.growth)}%"></i></span><b>${g.growth}</b></span><span class="st ${g.status.toLowerCase()}">${g.status}</span>`;box.appendChild(d)})}
+  d.innerHTML=`<span class="n">${pad(i+1)}</span><span class="coin"><span class="t">${esc(clean(g.label))}</span><small class="kd">${KIND[g.kind].toLowerCase()}</small></span><span class="cts">${g.n10} · ${g.n30} · ${g.n60}</span><span class="gr"><span class="track"><i style="width:${Math.max(3,g.growth)}%"></i></span><b>${g.growth}</b></span><span class="st ${g.status.toLowerCase()}">${g.status}</span>`;box.appendChild(d)})}
 
 function renderOrig(){const box=$("[data-ob]");box.innerHTML="";
  G.slice(0,6).forEach(g=>{const c=g.first,d=document.createElement("a");d.className="obr";d.href=coinUrl(c);if(!SAMPLE){d.target="_blank";d.rel="noopener"}
-  d.innerHTML=`<span class="av"></span><span class="on"><b></b><small></small></span><span class="og">${esc(g.label)} <i>×${g.n60}</i></span><span class="oa">${ageS(Date.now()-c.t)}<small>${usdK(c.mc)}</small></span>`;
-  avatar($(".av",d),c);$(".on b",d).textContent=c.name;$(".on small",d).textContent=`$${c.sym} · ${short(c.mint)}`;box.appendChild(d)})}
+  d.innerHTML=`<span class="av"></span><span class="on"><b></b><small></small></span><span class="og">${esc(clean(g.label))} <i>×${g.n60}</i></span><span class="oa">${ageS(Date.now()-c.t)}<small>${usdK(c.mc)}</small></span>`;
+  avatar($(".av",d),c);$(".on b",d).textContent=clean(c.name);$(".on small",d).textContent=`$${clean(c.sym)} · ${short(c.mint)}`;box.appendChild(d)})}
 
 // Search a word, ticker or emoji across the groups
 {const f=$("[data-hck]"),out=$("[data-hres]");
@@ -112,9 +114,9 @@ function renderOrig(){const box=$("[data-ob]");box.innerHTML="";
  f.addEventListener("submit",e=>{e.preventDefault();const q=norm(f.q.value);if(!q)return;out.hidden=false;
   const g=G.find(x=>norm(x.key)===q||norm(x.label)===q)||G.find(x=>x.all.some(c=>norm(c.name).includes(q)||norm(c.sym)===q));
   if(!g){out.innerHTML=`<div class="hm">No group for “${esc(q)}” in the last hour. A group starts at 3 launches in 15 minutes.</div>`;return}
-  out.innerHTML=`<div class="hr1"><b>${esc(g.label)}</b><small class="kd">${KIND[g.kind].toLowerCase()} group</small><span class="chip ${g.status==="Forming"?"top":"ok"}">${g.status}</span></div>
+  out.innerHTML=`<div class="hr1"><b>${esc(clean(g.label))}</b><small class="kd">${KIND[g.kind].toLowerCase()} group</small><span class="chip ${g.status==="Forming"?"top":"ok"}">${g.status}</span></div>
    <div class="hr2"><span class="ok">${OK}${g.n60} launches in ${g.mins} min</span><span class="${g.bonded?"ok":"no"}">${g.bonded?OK:NO}${g.bonded} bonded</span><span class="ok">${OK}${usdK(g.vol)} volume</span></div>
-   <div class="hr3">Original: <b>${esc(g.first.name)}</b> ($${esc(g.first.sym)}), ${ageS(Date.now()-g.first.t)} ago<a href="${coinUrl(g.first)}">Open ↗</a></div>`})}
+   <div class="hr3">Original: <b>${esc(clean(g.first.name))}</b> ($${esc(clean(g.first.sym))}), ${ageS(Date.now()-g.first.t)} ago<a href="${coinUrl(g.first)}">Open ↗</a></div>`})}
 
 // Clock, next read and the 30 s reads
 function tick(){const n=new Date();const c=$("[data-clock]");if(c)c.textContent=`${pad(n.getUTCHours())}:${pad(n.getUTCMinutes())}:${pad(n.getUTCSeconds())} UTC`;
