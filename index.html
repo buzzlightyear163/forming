@@ -36,10 +36,10 @@
  <canvas class="wave" data-wave aria-hidden="true"></canvas>
  <div class="wrap hgrid">
  <div class="copy">
-  <svg class="mk hmark" viewBox="4 8 85 72" aria-hidden="true"><g fill="url(#fma)"><circle class="sg" style="--dx:2.88px;--dy:2.70px;animation-delay:0.0s" cx="28" cy="24" r="5.4"/><circle class="sg" style="--dx:1.44px;--dy:3.60px;animation-delay:-0.7s" cx="44" cy="14" r="3.6"/><circle class="sg" style="--dx:4.14px;--dy:1.44px;animation-delay:-1.4s" cx="14" cy="38" r="4.2"/><circle class="sg" style="--dx:4.59px;--dy:-0.18px;animation-delay:-2.1s" cx="9" cy="56" r="3.2"/><circle class="sg" style="--dx:4.23px;--dy:-1.62px;animation-delay:-2.8s" cx="13" cy="72" r="2.4"/></g><g fill="url(#fmb)"><circle cx="60.00" cy="54.00" r="8.7"/><circle cx="77.60" cy="54.00" r="8.7"/><circle cx="68.80" cy="69.24" r="8.7"/><circle cx="51.20" cy="69.24" r="8.7"/><circle cx="42.40" cy="54.00" r="8.7"/><circle cx="51.20" cy="38.76" r="8.7"/><circle cx="68.80" cy="38.76" r="8.7"/></g></svg>
+  <div class="kick"><svg class="mk hmark" viewBox="4 8 85 72" aria-hidden="true"><g fill="url(#fma)"><circle class="sg" style="--dx:2.88px;--dy:2.70px;animation-delay:0.0s" cx="28" cy="24" r="5.4"/><circle class="sg" style="--dx:1.44px;--dy:3.60px;animation-delay:-0.7s" cx="44" cy="14" r="3.6"/><circle class="sg" style="--dx:4.14px;--dy:1.44px;animation-delay:-1.4s" cx="14" cy="38" r="4.2"/><circle class="sg" style="--dx:4.59px;--dy:-0.18px;animation-delay:-2.1s" cx="9" cy="56" r="3.2"/><circle class="sg" style="--dx:4.23px;--dy:-1.62px;animation-delay:-2.8s" cx="13" cy="72" r="2.4"/></g><g fill="url(#fmb)"><circle cx="60.00" cy="54.00" r="8.7"/><circle cx="77.60" cy="54.00" r="8.7"/><circle cx="68.80" cy="69.24" r="8.7"/><circle cx="51.20" cy="69.24" r="8.7"/><circle cx="42.40" cy="54.00" r="8.7"/><circle cx="51.20" cy="38.76" r="8.7"/><circle cx="68.80" cy="38.76" r="8.7"/></g></svg><span><b>FORMING</b> is a live radar for copy launches on pump.fun</span></div>
   <h1 class="hh" data-hh><span class="l1"><em data-h="n">9</em> coins named <span class="kw" data-h="k">®️</span></span><br><span class="l2">in <span data-h="m">12</span> <span data-h="mu">minutes</span>.</span></h1>
-  <p class="lede1">Every new launch, grouped by <b>name, ticker, word and emoji</b>.</p>
-  <p class="lede">Catch a meta in its first minutes and buy <b>the original, not the ninth copy</b>.</p>
+  <p class="lede1">It reads every new launch and groups the copies by <b>name, ticker, word and emoji</b>.</p>
+  <p class="lede">See which meta is forming in its first minutes, and find <b>the original, not the ninth copy</b>.</p>
   <div class="hca" data-hca><span class="k">CA</span><code data-cav>FoRM…pump</code><button type="button" data-copy aria-label="Copy contract address"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.6c0-.9-.7-1.6-1.6-1.6H3.6C2.7 2 2 2.7 2 3.6v5.3c0 .9.7 1.6 1.6 1.6h1.9"/></svg><span>Copy</span></button></div>
   <div class="lscan"><i class="ld"></i><b>Live scan</b><span class="dash">—</span><span>Reading new launches every 30 s</span><i class="vs"></i><span class="m">next in <span data-next>0:30</span></span></div>
   <form class="hck" data-hck autocomplete="off"><span class="chain"><svg class="hash" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="7" r="2.1"/><circle cx="12.2" cy="5.6" r="2.1"/><circle cx="9.2" cy="11.4" r="2.1"/><circle cx="15.2" cy="11.2" r="1.5" opacity=".55"/><circle cx="4.6" cy="14.6" r="1.2" opacity=".4"/></svg><span>META</span></span><input name="q" placeholder="Search a word, ticker or emoji..." spellcheck="false" aria-label="Word, ticker or emoji"><button type="submit">SCAN<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></button></form>
@@ -74,10 +74,106 @@
    <div data-view="board" hidden><div class="lbh"><span>#</span><span>Group</span><span>10 · 30 · 60m</span><span>Growth</span><span>Status</span></div><div class="lb" data-lb></div></div>
    <div data-view="orig" hidden><div class="ob" data-ob></div></div>
   </div>
+  <div class="wf"><span><i class="ld"></i><span data-src>Sample data until launch</span></span><span>Last read <b data-last>—</b></span></div>
  </div>
 
  </div>
 </main>
+<section class="wrap sec rv" id="table">
+ <div class="sh">
+  <div class="idx"><span class="n">01</span><span>Live table</span><i></i><span>updates every 30 s</span></div>
+  <h2>Every group of copies,<br><em>ranked live.</em></h2>
+  <p>Each row is a group of launches that share a name, a ticker, a rare word or an emoji in the last hour. Tap a row to open it in the radar.</p>
+ </div>
+ <div class="card">
+  <table class="tbl gtbl"><thead><tr><th>#</th><th>Group</th><th class="num">10 · 30 · 60 min</th><th>Growth</th><th class="num">Volume 1 h</th><th class="num">Bonded</th><th>Status</th></tr></thead>
+  <tbody data-table><tr><td colspan="7" style="color:var(--ink3)">Reading launches…</td></tr></tbody></table>
+  <div class="tnote"><span>A group shows up at 3 launches. It counts as forming at 3 in 15 minutes.</span><span data-src2>Sample data until launch · Source: Jupiter, DexScreener</span></div>
+ </div>
+</section>
+
+<section class="wrap sec rv" id="rule">
+ <div class="sh">
+  <div class="idx"><span class="n">02</span><span>The rule</span><i></i><span>checked on every read</span></div>
+  <h2>Three in fifteen.<br><em>That’s a meta forming.</em></h2>
+ </div>
+ <div class="rule">
+  <div class="rl">
+   <p>FORMING cleans every name and ticker, then groups launches that share a name, a ticker, a rare word or an emoji. When a group gets 3 launches within 15 minutes, it counts as forming and goes to the top of the radar.</p>
+   <div class="big"><b data-big="forming">—</b><span>/ <span data-big="groups">—</span></span></div>
+   <small class="bigl">groups forming right now, out of every group in the last hour</small>
+  </div>
+  <div class="card steps2">
+   <div class="srow top"><span class="no">00</span><div class="tx"><b>Launches read</b><small>Every new launch on Solana, read every 30 seconds.</small></div><span class="lim">last hour</span><b class="cnt" data-fv="read">—</b><div class="bar"><i data-fn="read"></i></div></div>
+   <div class="srow"><span class="no">01</span><div class="tx"><b>Grouped</b><small>Shares a name, ticker, rare word or emoji with another launch.</small></div><span class="lim">2+ alike</span><b class="cnt" data-fv="grouped">—</b><div class="bar"><i data-fn="grouped"></i></div></div>
+   <div class="srow"><span class="no">02</span><div class="tx"><b>Forming</b><small>In a group with at least 3 launches in 15 minutes.</small></div><span class="lim">3 in 15 min</span><b class="cnt" data-fv="forming">—</b><div class="bar"><i data-fn="forming"></i></div></div>
+   <div class="srow last"><span class="no">03</span><div class="tx"><b>Bonded</b><small>Coins in forming groups that finished their bonding curve.</small></div><span class="lim">bonded</span><b class="cnt" data-fv="bonded">—</b><div class="bar"><i data-fn="bonded"></i></div></div>
+   <div class="sfoot"><span>Fastest group right now</span><b data-n="fast">—</b></div>
+  </div>
+ </div>
+ <div class="card chk" id="test">
+  <div class="chh"><b>Test a name</b><small>Type a coin name and ticker the way a launch would have them. See what FORMING reads and which group it lands in.</small></div>
+  <form class="chf" data-tst autocomplete="off"><input name="q" placeholder="e.g. Hearing Rumors $RUMORS" spellcheck="false" aria-label="Coin name and ticker"><button class="btn pri" type="submit">Test</button></form>
+  <div class="chr" data-tsr hidden></div>
+ </div>
+</section>
+
+<section class="wrap sec rv" id="originals">
+ <div class="sh">
+  <div class="idx"><span class="n">03</span><span>Originals</span><i></i><span>first coin in every group</span></div>
+  <h2>The first one<br><em>is the original.</em></h2>
+  <p>For every group, the coin that was created first, how long ago, and how many copies came after it. Everything after it is a copy.</p>
+ </div>
+ <div class="card log olog">
+  <div class="hd"><span>Created (UTC)</span><span>Original</span><span>Group</span><span>Copies after</span><span>Contract</span></div>
+  <div data-olog></div>
+ </div>
+</section>
+
+<section class="wrap sec rv" id="how">
+ <div class="sh">
+  <div class="idx"><span class="n">04</span><span>How it works</span><i></i><span>every 30 seconds</span></div>
+  <h2>Read. Group. Rank.<br><em>Show the first.</em></h2>
+ </div>
+ <div class="how">
+  <div><span class="n">01</span><h3>Read every launch</h3><p>Every 30 seconds FORMING reads the newest launches from Jupiter and saves each one: name, ticker, contract, launchpad and the second it was created.</p></div>
+  <div><span class="n">02</span><h3>Clean the names</h3><p>Names and tickers go to lowercase, $ signs come off, and common words like coin, the and sol are dropped. What’s left is what identifies the meta.</p></div>
+  <div><span class="n">03</span><h3>Group the copies</h3><p>Launches that share a name, a ticker, a rare word or an emoji land in one group. Three of them inside 15 minutes and the group is forming.</p></div>
+  <div><span class="n">04</span><h3>Rank and mark the first</h3><p>Groups are ranked by growth, with volume and bonded coins from DexScreener. The first coin created in each group is marked as the original.</p></div>
+ </div>
+ <div class="soon">
+  <div><span class="chip">Coming</span><b>Alerts</b><p>A ping to your phone or Telegram when a group crosses the line you set.</p></div>
+  <div><span class="chip">Coming</span><b>The news behind it</b><p>AI that reads what each group is about and links the post or story that started it.</p></div>
+ </div>
+</section>
+
+<section class="wrap sec rv" id="limits">
+ <div class="sh">
+  <div class="idx"><span class="n">05</span><span>What this doesn’t do</span><i></i><span>read before you trade</span></div>
+  <h2>Early isn’t<br><em>the same as good.</em></h2>
+ </div>
+ <div class="honest">
+  <ul>
+   <li>It doesn’t predict price. A fast group means a lot of people are launching copies, not that any of them goes up.</li>
+   <li>Most groups fade within the hour. The radar marks them as cooling instead of hiding them.</li>
+   <li>The original is the first coin created in the group, by timestamp. It isn’t always the one that runs.</li>
+   <li>Grouping reads names, tickers, words and emojis. Two coins about the same thing with different names land in different groups.</li>
+   <li>It only reads public data from Jupiter and DexScreener. It never connects to a wallet and can’t trade for you.</li>
+   <li>Nothing here is financial advice.</li>
+  </ul><a class="dlink2" href="docs.html">Read the full docs <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+ </div>
+</section>
+
+<section class="wrap rv">
+ <div class="band">
+  <svg class="motif" aria-hidden="true"><use href="#fmk"/></svg>
+  <div><h2>Hold $FORMING.<br><em>See the meta while it forms.</em></h2><p>FORMING reads every launch so you don’t have to scroll for copies. $FORMING is the coin behind the radar, on pump.fun.</p></div>
+  <div class="r"><a class="btn pri" href="https://pump.fun" target="_blank" rel="noopener">Buy $FORMING on pump.fun</a><p class="nx">Fastest group right now: <b class="m" data-n="fast">—</b></p><div class="ca" data-ca hidden><code data-cav></code><button type="button" data-copy>Copy CA</button></div></div>
+ </div>
+</section>
+
+<footer class="wrap"><div class="ft2"><a class="brand" href="#scan" aria-label="FORMING, back to top"><svg class="mk" aria-hidden="true"><use href="#fmk"/></svg>FORMING</a><nav><a href="#table">Live table</a><a href="#rule">The rule</a><a href="#originals">Originals</a><a href="#how">How it works</a><a href="docs.html">Docs</a><a href="https://x.com" data-xlink hidden target="_blank" rel="noopener" class="fx"><span>X</span></a></nav><span>Data from Jupiter and DexScreener. Not financial advice.</span></div></footer>
+
 </div>
 <script src="config.js"></script>
 <script src="sample.js"></script>

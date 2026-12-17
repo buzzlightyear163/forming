@@ -468,3 +468,77 @@ a.fr:hover{background:rgba(236,242,244,.025)}
 }
 @media (max-width:1180px) and (min-width:1001px){.stats div{padding-right:16px}.stats div+div{padding-left:22px}}
 h1.hh .kw{font-family:var(--sans)}
+
+/* ===== Full site: hero line, sections and motion ===== */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.kick{display:flex;align-items:center;gap:15px}
+.kick .hmark{width:50px;height:43px;flex:none}
+.kick>span{font-size:15px;line-height:1.35;color:var(--ink2);max-width:20em}
+.kick b{color:var(--ink);font-weight:600}
+.kick+h1.hh{margin-top:26px}
+@media (max-width:560px){.kick{gap:12px}.kick .hmark{width:40px;height:34px}.kick>span{font-size:13.5px}.kick+h1.hh{margin-top:18px}}
+
+.wf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;border-top:1px solid var(--line);font:11.5px var(--mono);color:var(--ink3)}
+.wf>span:first-child{display:inline-flex;align-items:center;gap:8px}
+.wf b{color:var(--ink2);font-weight:500}
+
+button.lane,button.lbr{appearance:none;-webkit-appearance:none;margin:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+button.lane{background:none;border:0;padding:0}
+button.lane:hover .ll .t{color:var(--mint)}
+button.lane:focus-visible,button.lbr:focus-visible,.tbl tbody tr:focus-visible{outline:1px solid rgba(153,242,231,.5);outline-offset:-1px}
+button.lbr{transition:border-color .2s}button.lbr:hover{border-color:rgba(153,242,231,.3)}
+.hres .hgo{margin-left:10px;padding:0;border:0;background:none;color:var(--mint);font:inherit;cursor:pointer}.hres .hgo:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* 01 live table */
+.gtbl .gk{font-weight:600;font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.gtbl .cts{color:var(--ink2)}
+.gtbl .bdd{color:var(--ink2)}
+.gtbl .sb{width:200px}
+.gtbl td.vd{text-align:right}.gtbl td.vd .st{justify-self:auto}
+.gtbl tbody tr{animation:none}
+@media (max-width:760px){.gtbl .cts,.gtbl .bdd{display:none}}
+
+/* 02 test a name */
+.tread small{display:block;font:11.5px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+.tread>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tk{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;border:1px solid rgba(153,242,231,.25);background:rgba(153,242,231,.06);color:var(--ink);font:12.5px var(--mono)}
+.tk.off{color:var(--faint);border-color:var(--line2);background:none;text-decoration:line-through}
+.tk.em{font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.tres{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.tres p{margin:0;flex:1;font-size:14.5px;color:var(--ink2)}.tres p b{color:var(--ink);font-weight:500}
+.btn.sec2{height:38px;font-size:13.5px;background:none;color:var(--ink);cursor:pointer}.btn.sec2:hover{border-color:rgba(153,242,231,.45)}
+@media (max-width:560px){.tres{flex-wrap:wrap}.tres p{flex-basis:100%;order:2}.tres .btn{order:3}}
+
+/* 03 originals */
+.olog .hd,.olog .slot{grid-template-columns:118px minmax(0,1.5fr) minmax(0,1fr) 96px 168px}
+.olog .slot .c{min-width:0}.olog .slot .c b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.olog .slot .g{display:flex;align-items:center;gap:10px;min-width:0}
+.olog .slot .g .gk{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.olog .slot .a{color:var(--ink2)}
+.olog .slot .x .xl{color:var(--ink3)}
+.olog .slot .x a{color:var(--mint)}
+@media (max-width:900px){.olog .hd,.olog .slot{grid-template-columns:96px minmax(0,1fr) minmax(0,.8fr) 120px}.olog .hd span:nth-child(4),.olog .slot .a{display:none}}
+@media (max-width:640px){.olog .slot{grid-template-columns:68px minmax(0,1fr) auto;height:auto;padding:12px 16px}.olog .slot .g{display:none}.olog .slot .x .xl{display:none}}
+
+/* 04 coming */
+.soon{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.soon>div{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"c b" ". p";gap:6px 14px;align-items:center;padding:22px 26px}
+.soon>div+div{border-left:1px solid var(--line)}
+.soon .chip{grid-area:c}.soon b{grid-area:b;font-weight:500;font-size:16.5px;letter-spacing:-.01em}.soon p{grid-area:p;margin:0;color:var(--ink3);font-size:14px}
+@media (max-width:760px){.soon{grid-template-columns:1fr}.soon>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* 05 honest box sits under its own heading */
+#limits .honest{margin-top:0}
+.band>.motif{width:300px;height:254px;opacity:.16}
+
+/* motion: sections ease in once */
+html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none}}
+
+.rg{font-size:1.5em;line-height:0;vertical-align:-.2em;font-family:var(--sans)}
+h1.hh .rg{font-size:1.25em;vertical-align:-.12em}
+#table.sec{padding-top:clamp(64px,7vw,96px)}
+
+@media (max-width:760px){.gtbl .cc{flex-direction:column;align-items:flex-start;gap:3px}.gtbl .cc small{font-size:11.5px}.gtbl .ms{display:none}.gtbl .sb span{display:inline}}
