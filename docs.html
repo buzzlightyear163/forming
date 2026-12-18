@@ -35,7 +35,7 @@
   <section id="overview" class="dhero">
    <div class="dpill"><svg class="mk" aria-hidden="true"><use href="#fmk"/></svg><span>FORMING docs</span><i class="vs"></i><span class="m">v1</span></div>
    <h1>How FORMING <em>works.</em></h1>
-   <p class="dlede">FORMING reads every new launch on Solana every 30 seconds and groups the copies: coins that share a name, a ticker, a rare word or an emoji. You see which meta is forming in its first minutes, how fast each group grows, and which coin came first. It only reads public data. There is nothing to connect and nothing to sign.</p>
+   <p class="dlede">FORMING reads every new launch on Solana every 30 seconds and groups the copies: coins that share a name, a ticker or a rare word. You see which meta is forming in its first minutes, how fast each group grows, and which coin came first. It only reads public data. There is nothing to connect and nothing to sign.</p>
    <div class="dfacts">
     <div><small>Source</small><b>Jupiter + DexScreener</b><span>New launches from Jupiter every 30 seconds. Volume and bonding from DexScreener.</span></div>
     <div><small>Rule</small><b>3 in 15 minutes</b><span>A group counts as forming once it has 3 launches inside 15 minutes.</span></div>
@@ -46,13 +46,12 @@
   </section>
 
   <section id="rule" class="dsec"><div class="dh"><i>02</i><h2>The rule</h2></div>
-   <p>Copies of a coin almost never come alone. When one name catches, others launch the same name, the same ticker or the same joke within minutes. FORMING puts those launches in one group when they match in one of four ways:</p>
+   <p>Copies of a coin almost never come alone. When one name catches, others launch the same name, the same ticker or the same joke within minutes. FORMING puts those launches in one group when they match in one of three ways:</p>
    <div class="dtab" role="table">
     <div class="tr th" role="row"><span role="columnheader">Match</span><span role="columnheader">Counts when</span><span role="columnheader">Example</span></div>
     <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.3 2.3 4.9-5.2"/></svg></i>Same name</b><span role="cell" class="mono">Names match after cleaning</span><span role="cell">The most common copy: the exact same name, launched again.</span></div>
     <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.3 2.3 4.9-5.2"/></svg></i>Same ticker</b><span role="cell" class="mono">Tickers match, $ removed</span><span role="cell">Copies often keep the ticker and change the name.</span></div>
     <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.3 2.3 4.9-5.2"/></svg></i>Rare word</b><span role="cell" class="mono">A word that isn’t common</span><span role="cell">Hearing Rumors and Rumor Mill both carry “rumors”.</span></div>
-    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.3 2.3 4.9-5.2"/></svg></i>Emoji</b><span role="cell" class="mono">Same emoji in name or ticker</span><span role="cell">Emoji metas like ® or ⚠️ spread without any shared word.</span></div>
    </div>
    <p>A group shows up on the radar once it has 3 launches in the last hour. It counts as forming when 3 of them landed within 15 minutes, and groups are ranked by how fast they grow.</p>
    <a class="dlink" href="index.html#table">See which groups are forming right now <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
@@ -65,12 +64,11 @@
     <li><b>Take the $ off tickers.</b><span>$GOAT and GOAT are the same ticker.</span></li>
     <li><b>Split on spaces and symbols.</b><span>Each word is compared on its own.</span></li>
     <li><b>Drop common words.</b><span>Words like the, coin, sol and official are in almost every name, so they don’t say anything about a meta.</span></li>
-    <li><b>Keep emojis as their own token.</b><span>An emoji can be a meta by itself.</span></li>
    </ol>
    <div class="dtab" role="table">
     <div class="tr th" role="row"><span role="columnheader">Launch</span><span role="columnheader">FORMING reads</span><span role="columnheader">Group</span></div>
     <div class="tr" role="row"><b role="cell">Hearing Rumors $RUMORS</b><span role="cell" class="mono">hearing · rumors · $rumors</span><span role="cell">“rumors”</span></div>
-    <div class="tr" role="row"><b role="cell">Officially ® $OFCL</b><span role="cell" class="mono">officially · ® · $ofcl</span><span role="cell">®</span></div>
+    <div class="tr" role="row"><b role="cell">Uncle Sam $UNC</b><span role="cell" class="mono">uncle · sam · $unc</span><span role="cell">$UNC, with Unc Status and Old Man Energy</span></div>
     <div class="tr" role="row"><b role="cell">The Real Goat Coin $GOAT</b><span role="cell" class="mono">goat · $goat</span><span role="cell">“goat”, with the, real and coin dropped</span></div>
    </div>
    <a class="dlink" href="index.html#test">Test a name yourself <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
@@ -118,14 +116,14 @@
     <li>It doesn’t predict price. A fast group means a lot of people are launching copies, not that any of them goes up.</li>
     <li>Most groups fade within the hour. Early isn’t the same as good.</li>
     <li>The original is the first coin created in the group, by timestamp. It isn’t always the one that runs.</li>
-    <li>Two coins about the same thing with different names, tickers and emojis land in different groups.</li>
+    <li>Two coins about the same thing with different names and tickers land in different groups.</li>
     <li>A very common word can still group coins that have nothing to do with each other. The common-word list keeps that down, but not to zero.</li>
     <li>Nothing here is financial advice.</li>
    </ul>
   </section>
 
   <section id="faq" class="dsec"><div class="dh"><i>09</i><h2>FAQ</h2></div>
-   <div class="faq"><details><summary>Why isn’t the coin I’m looking at in a group?<i></i></summary><p>A group needs at least 3 launches in the last hour that share a name, a ticker, a rare word or an emoji. If nothing else matches it yet, it’s on its own.</p></details><details><summary>Is the original the one to buy?<i></i></summary><p>Not by itself. It’s the first one created, nothing more. Plenty of originals die too, so check it like any other coin.</p></details><details><summary>Does FORMING trade or hold anything?<i></i></summary><p>No. It reads public data and shows it. It has no wallet and never asks for yours.</p></details><details><summary>How often does it update?<i></i></summary><p>Every 30 seconds. The countdown next to “Next read” on the radar shows when the next one lands.</p></details><details><summary>Why are two coins about the same thing in different groups?<i></i></summary><p>Grouping reads names, tickers, words and emojis. Two coins that share none of those look unrelated to it, even if they’re about the same story.</p></details><details><summary>What is $FORMING?<i></i></summary><p>The coin behind the radar, on pump.fun.</p></details></div>
+   <div class="faq"><details><summary>Why isn’t the coin I’m looking at in a group?<i></i></summary><p>A group needs at least 3 launches in the last hour that share a name, a ticker or a rare word. If nothing else matches it yet, it’s on its own.</p></details><details><summary>Is the original the one to buy?<i></i></summary><p>Not by itself. It’s the first one created, nothing more. Plenty of originals die too, so check it like any other coin.</p></details><details><summary>Does FORMING trade or hold anything?<i></i></summary><p>No. It reads public data and shows it. It has no wallet and never asks for yours.</p></details><details><summary>How often does it update?<i></i></summary><p>Every 30 seconds. The countdown next to “Next read” on the radar shows when the next one lands.</p></details><details><summary>Why are two coins about the same thing in different groups?<i></i></summary><p>Grouping reads names, tickers and words. Two coins that share none of those look unrelated to it, even if they’re about the same story.</p></details><details><summary>What is $FORMING?<i></i></summary><p>The coin behind the radar, on pump.fun.</p></details></div>
   </section>
 
   <section id="contract" class="dsec"><div class="dh"><i>10</i><h2>Contract</h2></div>

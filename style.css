@@ -391,16 +391,14 @@ h1 em{font-style:normal;color:var(--mint);font-variant-numeric:tabular-nums}
 h1.hh{transition:opacity .26s,transform .26s var(--ease)}
 h1.hh.sw{opacity:.25;transform:translateY(3px)}
 h1.hh .l1,h1.hh .l2{white-space:nowrap}
-h1.hh .kw{font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+h1.hh .kw{font-family:var(--sans)}
 .hck .hash{width:18px;height:18px;fill:var(--mint)}
 .stats{grid-template-columns:150px 170px auto}
 .stats b .x{font-size:.62em;margin-left:5px;color:var(--ink3);font-weight:500;letter-spacing:0}
 
 .av.gl{background:#0c262d;border-color:rgba(153,242,231,.22);color:var(--mint);font:600 12px var(--mono);letter-spacing:.02em}
-.av.gl.em{font:17px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.av.sm.gl{font-size:8.5px}.av.sm.gl.em{font-size:11px}
+.av.sm.gl{font-size:8.5px}
 .lead .av{width:44px;height:44px;border-radius:12px}
-.lead .av.em{font-size:22px}
 .tagok.peaking{color:var(--ink);background:rgba(236,242,244,.06);border-color:rgba(236,242,244,.16)}
 .tagok.cooling{color:var(--ink3);background:none;border-color:var(--line2);border-style:dashed}
 .ck svg.fi{fill:var(--mint);stroke:none}
@@ -413,7 +411,7 @@ h1.hh .kw{font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Col
 .lane.on .lc{background:rgba(153,242,231,.035)}
 .ll .av.sm{width:18px;height:18px;border-radius:5px}
 .ax{padding-left:153px}
-.ll .t{font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.ll .t{font-family:var(--sans)}
 .lede1,.lede{text-wrap:balance}
 .kd{font:10.5px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
 .hres .hr1 .kd{margin-left:2px}
@@ -453,7 +451,7 @@ a.fr:hover{background:rgba(236,242,244,.025)}
  .obr{grid-template-columns:32px minmax(0,1fr) 56px}.obr .og{display:none}}
 
 .lead .av{font:600 13px var(--mono)}
-.lead .cn b{font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.lead .cn b{font-family:var(--sans)}
 .hero{padding-bottom:132px}
 @media (max-width:1000px){.hero{padding-bottom:80px}}
 
@@ -491,7 +489,7 @@ button.lbr{transition:border-color .2s}button.lbr:hover{border-color:rgba(153,24
 .hres .hgo{margin-left:10px;padding:0;border:0;background:none;color:var(--mint);font:inherit;cursor:pointer}.hres .hgo:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* 01 live table */
-.gtbl .gk{font-weight:600;font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.gtbl .gk{font-weight:600;font-family:var(--sans)}
 .gtbl .cts{color:var(--ink2)}
 .gtbl .bdd{color:var(--ink2)}
 .gtbl .sb{width:200px}
@@ -504,7 +502,6 @@ button.lbr{transition:border-color .2s}button.lbr:hover{border-color:rgba(153,24
 .tread>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tk{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;border:1px solid rgba(153,242,231,.25);background:rgba(153,242,231,.06);color:var(--ink);font:12.5px var(--mono)}
 .tk.off{color:var(--faint);border-color:var(--line2);background:none;text-decoration:line-through}
-.tk.em{font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .tres{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 .tres p{margin:0;flex:1;font-size:14.5px;color:var(--ink2)}.tres p b{color:var(--ink);font-weight:500}
 .btn.sec2{height:38px;font-size:13.5px;background:none;color:var(--ink);cursor:pointer}.btn.sec2:hover{border-color:rgba(153,242,231,.45)}
@@ -514,7 +511,7 @@ button.lbr{transition:border-color .2s}button.lbr:hover{border-color:rgba(153,24
 .olog .hd,.olog .slot{grid-template-columns:118px minmax(0,1.5fr) minmax(0,1fr) 96px 168px}
 .olog .slot .c{min-width:0}.olog .slot .c b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .olog .slot .g{display:flex;align-items:center;gap:10px;min-width:0}
-.olog .slot .g .gk{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.olog .slot .g .gk{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans)}
 .olog .slot .a{color:var(--ink2)}
 .olog .slot .x .xl{color:var(--ink3)}
 .olog .slot .x a{color:var(--mint)}
@@ -537,8 +534,6 @@ html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ea
 html.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none}}
 
-.rg{font-size:1.5em;line-height:0;vertical-align:-.2em;font-family:var(--sans)}
-h1.hh .rg{font-size:1.25em;vertical-align:-.12em}
 #table.sec{padding-top:clamp(64px,7vw,96px)}
 
 @media (max-width:760px){.gtbl .cc{flex-direction:column;align-items:flex-start;gap:3px}.gtbl .cc small{font-size:11.5px}.gtbl .ms{display:none}.gtbl .sb span{display:inline}}

@@ -15,17 +15,15 @@ const M=6e4;
 const OK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.3l2.3 2.3 4.9-5.2"/></svg>',NO='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.3 3.3l5.4 5.4M8.7 3.3l-5.4 5.4"/></svg>';
 const DOTS='<svg class="fi" viewBox="0 0 12 12" aria-hidden="true"><circle cx="3.6" cy="4.2" r="1.6"/><circle cx="8.3" cy="3.6" r="1.6"/><circle cx="6.1" cy="8.3" r="1.6"/></svg>';
 const CLOCK='<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.3"/><path d="M6 3.9V6l1.4 1"/></svg>';
-const EMO=/\p{Extended_Pictographic}/u,EMOG=/\p{Extended_Pictographic}/gu;
-// ®, © and ™ read better as plain text than as grey emoji, so drop the emoji selector after them
-const clean=t=>String(t??"").replace(/([\u00A9\u00AE\u2122])\uFE0F/g,"$1");
+const clean=t=>String(t??"");
 const keyText=g=>g.kind==="word"?`“${g.label}”`:clean(g.label);
-const rg=t=>esc(clean(t)).replace(/[\u00AE\u00A9\u2122]/g,m=>`<span class="rg">${m}</span>`);
+const rg=t=>esc(clean(t));
 const keyHTML=g=>g.kind==="word"?`“${esc(g.label)}”`:rg(g.label);
-const KIND={emoji:"emoji",word:"word",ticker:"ticker",name:"name"};
+const KIND={word:"word",ticker:"ticker",name:"name"};
 const coinUrl=c=>SAMPLE?"#":"https://pump.fun/coin/"+c.mint;
 const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))%360;return h};
 function avatar(el,c){el.textContent="";el.style.cssText="";if(c.icon){const i=new Image();i.alt="";i.referrerPolicy="no-referrer";i.onerror=()=>{el.textContent=clean(c.sym).slice(0,2)};i.src=c.icon;el.appendChild(i);return}
- const h=hue(c.mint||c.sym),s=clean(c.sym);el.style.background=`hsl(${h} 22% 17%)`;el.style.color=`hsl(${h} 55% 80%)`;el.textContent=EMO.test(s)?[...s][0]:s.slice(0,2)}
+ const h=hue(c.mint||c.sym),s=clean(c.sym);el.style.background=`hsl(${h} 22% 17%)`;el.style.color=`hsl(${h} 55% 80%)`;el.textContent=s.slice(0,2)}
 const rolls=new WeakMap();
 const fmtN=(v,dec)=>dec<0?Math.round(v).toLocaleString("en-US"):v.toFixed(dec);
 function roll(el,to,dec=0){if(!el)return;const from=rolls.get(el)??0;rolls.set(el,to);if(reduce||from===to){el.textContent=fmtN(to,dec);return}
@@ -139,11 +137,10 @@ function renderLog(){const box=$("[data-olog]");if(!box)return;box.innerHTML="";
 // Searching and testing names: clean the text the same way the grouping does
 const STOP=new Set("the a an of and on in to for my your our is it this that coin token sol solana pump fun meme memes official real ca dev new first just".split(" "));
 function read(s){const t=s.trim(),tick=(t.match(/\$([^\s$]+)/)||[])[1]||"",name=t.replace(/\$[^\s$]+/g," ");
- const em=[...new Set([...t.matchAll(EMOG)].map(m=>m[0]))];
- const raw=name.toLowerCase().replace(EMOG,"").replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(Boolean);
- return{tick:tick.toLowerCase(),raw,words:raw.filter(w=>!STOP.has(w)&&w.length>1),em,name:raw.join(" ")}}
-const norm=s=>clean(s).toLowerCase().replace(/^\$/,"").replace(/\uFE0F/g,"").trim();
-function matchGroup(q){const r=read(q);const keys=new Set([...r.words,...r.em.map(norm),r.tick,r.name].filter(Boolean));
+ const raw=name.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(Boolean);
+ return{tick:tick.toLowerCase(),raw,words:raw.filter(w=>!STOP.has(w)&&w.length>1),name:raw.join(" ")}}
+const norm=s=>clean(s).toLowerCase().replace(/^\$/,"").trim();
+function matchGroup(q){const r=read(q);const keys=new Set([...r.words,r.tick,r.name].filter(Boolean));
  return G.find(g=>keys.has(norm(g.key))||keys.has(norm(g.label)))||G.find(g=>g.all.some(c=>(r.tick&&norm(c.sym)===r.tick)||(r.name&&norm(c.name)===r.name)))}
 {const f=$("[data-hck]"),out=$("[data-hres]");
  f.addEventListener("submit",e=>{e.preventDefault();const q=f.q.value.trim();if(!q)return;out.hidden=false;const g=matchGroup(q)||matchGroup("$"+q);
@@ -153,7 +150,7 @@ function matchGroup(q){const r=read(q);const keys=new Set([...r.words,...r.em.ma
    <div class="hr3">Original: <b>${esc(clean(g.first.name))}</b> ($${esc(clean(g.first.sym))}), ${ageS(Date.now()-g.first.t)} ago<button type="button" class="hgo">Open in radar ↗</button></div>`;
   $(".hgo",out).addEventListener("click",()=>select(g.key))})}
 {const f=$("[data-tst]"),out=$("[data-tsr]");if(f)f.addEventListener("submit",e=>{e.preventDefault();const q=f.q.value.trim();if(!q)return;out.hidden=false;const r=read(q),g=matchGroup(q);
-  const toks=[...r.raw.map(w=>`<span class="tk${STOP.has(w)||w.length<2?" off":""}">${esc(w)}</span>`),...r.em.map(x=>`<span class="tk em">${esc(clean(x))}</span>`),r.tick?`<span class="tk">$${esc(r.tick)}</span>`:""].join("");
+  const toks=[...r.raw.map(w=>`<span class="tk${STOP.has(w)||w.length<2?" off":""}">${esc(w)}</span>`),r.tick?`<span class="tk">$${esc(r.tick)}</span>`:""].join("");
   out.innerHTML=`<div class="tread"><small>FORMING reads</small><div>${toks||'<span class="tk off">nothing to read</span>'}</div></div>`+(g?
    `<div class="tres"><span class="chip ${g.status==="Forming"?"top":"ok"}">${g.status}</span><p>Joins <b>${keyHTML(g)}</b>: ${g.n60} launches in ${g.mins} min, ${g.bonded} bonded. The original is <b>${esc(clean(g.first.name))}</b> ($${esc(clean(g.first.sym))}).</p><button type="button" class="btn sec2" data-open>Open in radar</button></div>`:
    `<div class="tres"><span class="chip">New</span><p>No group yet. This launch would start one, and it counts as forming once 2 more like it land within 15 minutes.</p></div>`);
